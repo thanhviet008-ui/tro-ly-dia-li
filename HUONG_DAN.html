@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hướng dẫn – Trợ lý học tập Địa lí AI</title><style>body{font-family:"Segoe UI",Roboto,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#15324a}h1{color:#0b6fa4}h2{color:#1f7a42;border-bottom:2px solid #e5f6ec;padding-bottom:.2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d8e4ee;padding:.4rem .6rem;vertical-align:top}th{background:#e3f2fb}code{background:#f1f5f9;padding:0 .3rem;border-radius:4px}</style></head><body><h1>TRỢ LÝ HỌC TẬP ĐỊA LÍ AI – Hướng dẫn cài đặt, sử dụng, cập nhật và triển khai</h1>
+<p><strong>Slogan:</strong> Hỏi để hiểu – Khám phá để nhớ – Vận dụng để trưởng thành
+<strong>Thương hiệu:</strong> ĐỊA LÝ QUANH TA · <strong>Ý tưởng và chuyên môn:</strong> GV Phan Thanh Việt · <strong>Đơn vị:</strong> Trường THCS Số 1 Đồng Lê – Quảng Trị</p>
+<hr />
+<h2>1. Thành phần bàn giao</h2>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TroLyDiaLi_NgoaiTuyen.html</code></td>
+<td><strong>Bản ngoại tuyến một tệp</strong>: nhấp đúp là chạy, không cần Internet, không cần cài đặt.</td>
+</tr>
+<tr>
+<td><code>index.html</code>, <code>css/</code>, <code>js/</code>, <code>data/</code></td>
+<td><strong>Mã nguồn</strong> phần mềm (HTML, CSS, JavaScript thuần, không cần biên dịch).</td>
+</tr>
+<tr>
+<td><code>data/lop6.js</code> … <code>data/lop9.js</code></td>
+<td>Cơ sở dữ liệu kiến thức 90 bài/chủ đề Địa lí lớp 6–9.</td>
+</tr>
+<tr>
+<td><code>data/bank.js</code></td>
+<td>Ngân hàng câu hỏi của tổ chuyên môn: 360 câu trắc nghiệm, 270 câu tự luận có hướng dẫn chấm.</td>
+</tr>
+<tr>
+<td><code>data/exams.js</code></td>
+<td>96 câu trắc nghiệm có đáp án trích tự động từ các đề kiểm tra định kì của trường.</td>
+</tr>
+<tr>
+<td><code>data/maps.js</code>, <code>data/skilldata.js</code></td>
+<td>Dữ liệu bản đồ nền và số liệu cho phần thực hành kĩ năng.</td>
+</tr>
+<tr>
+<td><code>data/config.js</code></td>
+<td>Cấu hình chung: tên, slogan, đơn vị, địa chỉ máy chủ AI.</td>
+</tr>
+<tr>
+<td><code>server/server.js</code></td>
+<td>Máy chủ trung gian (Node.js) giữ khoá API, phục vụ AI trực tuyến.</td>
+</tr>
+<tr>
+<td><code>server/worker.js</code></td>
+<td>Phiên bản máy chủ AI chạy trên Cloudflare Workers (miễn phí).</td>
+</tr>
+<tr>
+<td><code>tools/pdf_sang_txt.py</code></td>
+<td>Công cụ chuyển SGK/SGV PDF sang văn bản để máy chủ AI truy xuất nội bộ.</td>
+</tr>
+<tr>
+<td><code>tools/dong_goi_ngoai_tuyen.py</code></td>
+<td>Đóng gói lại bản ngoại tuyến một tệp sau khi sửa học liệu.</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Cài đặt và chạy</h2>
+<h3>Cách 1 – Dùng ngay, không cần Internet (khuyên dùng trên lớp)</h3>
+<ol>
+<li>Chép tệp <code>TroLyDiaLi_NgoaiTuyen.html</code> vào máy tính hoặc USB.</li>
+<li>Nhấp đúp để mở bằng Chrome, Edge, Cốc Cốc hoặc Firefox.</li>
+<li>Mọi chức năng hoạt động ngoại tuyến; trợ lý trả lời theo <strong>chế độ ngoại tuyến</strong> (tra cứu học liệu biên soạn sẵn).</li>
+</ol>
+<h3>Cách 2 – Chạy từ thư mục mã nguồn</h3>
+<p>Mở <code>index.html</code> trong thư mục phần mềm. Cách này thuận tiện khi giáo viên muốn sửa trực tiếp các tệp <code>data/</code>.</p>
+<h3>Cách 3 – Chạy máy chủ của trường (có AI trực tuyến)</h3>
+<ol>
+<li>Cài Node.js 18 trở lên (https://nodejs.org).</li>
+<li>Mở cửa sổ dòng lệnh tại thư mục <code>server/</code> và chạy:</li>
+<li>Windows (PowerShell): <code>$env:ANTHROPIC_API_KEY="khoá-của-trường"; node server.js</code></li>
+<li>macOS/Linux: <code>ANTHROPIC_API_KEY=khoá-của-trường node server.js</code></li>
+<li>Mở trình duyệt tại <code>http://localhost:8787</code>. Máy khác trong mạng LAN dùng <code>http://&lt;địa-chỉ-IP-máy-chủ&gt;:8787</code>.</li>
+<li>Vào <strong>Cài đặt → Trợ lý AI</strong>, chọn “AI qua máy chủ của trường”, địa chỉ <code>/api/chat</code>, bấm <strong>Thử kết nối</strong>.</li>
+</ol>
+<h2>3. Hướng dẫn sử dụng</h2>
+<p><strong>Học sinh</strong>
+- <strong>Trang chủ</strong> chọn Địa lí 6, 7, 8 hoặc 9 → danh mục chương, bài (đúng tên SGK, có số trang).
+- Mỗi bài có 7 thẻ: <em>Kiến thức</em> (YCCĐ, kiến thức trọng tâm, thuật ngữ, ghi nhớ, ví dụ, câu hỏi thường gặp, vận dụng) · <em>Tự học 5 bước</em> · <em>Sơ đồ tư duy</em> · <em>Trực quan</em> · <em>Luyện tập</em> · <em>Hỏi trợ lý</em> · <em>Ghi chú</em>.
+- <strong>Trợ lý AI</strong>: chọn bài đang học rồi đặt câu hỏi; chọn kiểu trả lời (dễ hiểu, chi tiết, ví dụ, so sánh, vì sao, tóm tắt, hướng dẫn làm bài, kiểm tra hiểu bài).
+- <strong>Khám phá trực quan</strong>: 19 mô hình, bản đồ tương tác (ngày đêm, các mùa, cấu tạo Trái Đất, mảng kiến tạo, núi lửa, khí quyển, vòng tuần hoàn nước, đới khí hậu, châu lục, lược đồ tự nhiên – khí hậu – sông ngòi – biển đảo – vùng kinh tế Việt Nam…).
+- <strong>Thực hành Địa lí</strong>: 9 kĩ năng (phương hướng, toạ độ, tỉ lệ bản đồ, múi giờ, biểu đồ nhiệt độ – lượng mưa, nhận xét bảng số liệu, chọn và vẽ biểu đồ, so sánh, lát cắt); bài tập sinh ngẫu nhiên, có chấm và giải thích từng bước.
+- <strong>Luyện tập / Kiểm tra</strong>: chọn lớp, chương, mức độ (Nhận biết – Thông hiểu – Vận dụng), số câu, nguồn câu hỏi. Kiểm tra có tính giờ, chấm thang 10, giải thích và gợi ý bài cần ôn.
+- <strong>Sổ tay</strong>, <strong>Tiến độ</strong>: tự động lưu trên thiết bị, không cần tài khoản, không gửi thông tin cá nhân đi đâu.</p>
+<p><strong>Giáo viên</strong> – mục <strong>Góc giáo viên</strong>
+- <em>Chỉnh sửa bài học</em>: sửa YCCĐ, kiến thức, thuật ngữ, câu hỏi thường gặp…
+- <em>Câu hỏi và bài tập</em>: thêm câu trắc nghiệm, đúng/sai, điền khuyết, sắp xếp, tự luận; dán nhanh nhiều câu theo mẫu “Câu n. (Mức độ)… A… B… C… D… Đáp án X”.
+- <em>Hình ảnh, bản đồ</em>: tải ảnh (tự thu nhỏ) hoặc dán đường dẫn https; luôn ghi nguồn.
+- <em>Nhiệm vụ học tập</em>: chọn bài, số câu, hạn nộp → tạo đường dẫn gửi học sinh.
+- <em>Xuất nội dung ôn tập</em>: tạo đề cương (.html mở được bằng Word) kèm đáp án, hướng dẫn chấm.
+- <em>Nhập/xuất dữ liệu</em>: xuất gói học liệu (.json) để dùng trên máy khác; tải ngân hàng trắc nghiệm (.csv mở bằng Excel).
+- <em>Trình chiếu</em>: chiếu bài học chữ lớn, dùng phím ← →.
+- <em>Bảo mật</em>: đặt mã PIN cho Góc giáo viên trên máy dùng chung.</p>
+<h2>4. Cập nhật nội dung (không cần xây dựng lại phần mềm)</h2>
+<p><strong>Cách nhanh:</strong> dùng Góc giáo viên → Xuất gói học liệu → mang sang máy khác → Nhập gói học liệu.</p>
+<p><strong>Cách áp dụng cho mọi người dùng:</strong> sửa trực tiếp tệp trong <code>data/</code> bằng Notepad++ hoặc VS Code (lưu mã UTF-8):
+- Mỗi bài trong <code>data/lopX.js</code> có các trường: <code>title</code> (tên bài – giữ đúng SGK), <code>page</code>, <code>yccd</code> (danh sách YCCĐ), <code>intro</code> (khởi động), <code>sections</code> (mỗi mục gồm <code>t</code> tên mục, <code>pts</code> các ý, <code>q</code> câu hỏi gợi mở), <code>terms</code> (<code>t</code> thuật ngữ, <code>d</code> giải thích), <code>remember</code>, <code>examples</code>, <code>faq</code> (<code>q</code>, <code>a</code>), <code>apply</code>, <code>tf</code> (đúng/sai), <code>order</code> (sắp xếp), <code>visuals</code> (mã mô hình trực quan), <code>skills</code> (mã kĩ năng).
+- <code>data/bank.js</code>: mỗi bài có <code>mcq</code> (<code>lv</code>, <code>q</code>, <code>opts</code> 4 phương án, <code>ans</code> 0–3) và <code>essay</code> (<code>q</code>, <code>pts</code>, <code>guide</code>).
+- <code>data/skilldata.js</code>: số liệu trạm khí tượng, bảng số liệu luyện kĩ năng (thay bằng số liệu chính thức khi có).
+- <code>data/config.js</code>: tên, slogan, đơn vị, <code>aiEndpoint</code>.
+- Sau khi sửa, có thể đóng gói lại bản một tệp: <code>python tools/dong_goi_ngoai_tuyen.py TroLyDiaLi_NgoaiTuyen.html</code> (cần Python 3), hoặc giữ nguyên dạng thư mục để dùng.</p>
+<p>Mẹo: sau khi sửa, mở phần mềm và nhấn F12 → Console; nếu có lỗi cú pháp sẽ hiện dòng báo lỗi.</p>
+<h2>5. Cấu hình AI và triển khai trực tuyến</h2>
+<p>Phần mềm có <strong>hai chế độ</strong> và luôn ghi rõ đang dùng chế độ nào:
+1. <strong>Trực tuyến</strong>: gọi mô hình AI thật (Claude hoặc API tương thích OpenAI) qua máy chủ trung gian. Mỗi câu hỏi được gửi kèm học liệu của bài đang học (YCCĐ, kiến thức trọng tâm, thuật ngữ, trang SGK) và các đoạn học liệu liên quan tìm được trên cả 4 khối lớp. Máy chủ có thể nạp thêm văn bản SGK/SGV nội bộ (thư mục <code>server/hoc-lieu/</code>).
+2. <strong>Ngoại tuyến</strong>: tra cứu trong cơ sở học liệu biên soạn sẵn (không phải AI tạo sinh).</p>
+<p><strong>Không bao giờ để lộ khoá API</strong>: khoá chỉ đặt trong biến môi trường của máy chủ; trình duyệt không chứa và không gửi khoá.</p>
+<p><strong>Phương án A – Máy chủ trong trường (Node.js)</strong>, biến môi trường:</p>
+<table>
+<thead>
+<tr>
+<th>Biến</th>
+<th>Ý nghĩa</th>
+<th>Mặc định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td>Khoá API Claude (bắt buộc với nhà cung cấp anthropic)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>AI_PROVIDER</code></td>
+<td><code>anthropic</code> hoặc <code>openai</code> (mọi API tương thích OpenAI)</td>
+<td>anthropic</td>
+</tr>
+<tr>
+<td><code>AI_MODEL</code></td>
+<td>Tên mô hình</td>
+<td>claude-sonnet-5-5</td>
+</tr>
+<tr>
+<td><code>AI_API_KEY</code>, <code>OPENAI_BASE_URL</code></td>
+<td>Khi dùng API tương thích OpenAI</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>PORT</code></td>
+<td>Cổng</td>
+<td>8787</td>
+</tr>
+<tr>
+<td><code>MAX_PER_HOUR</code></td>
+<td>Giới hạn số câu hỏi/giờ/địa chỉ IP</td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>ALLOW_ORIGIN</code></td>
+<td>Cho phép trang ở tên miền khác gọi vào (CORS)</td>
+<td>(chỉ cùng nguồn)</td>
+</tr>
+</tbody>
+</table>
+<p>Kiểm tra: mở <code>http://localhost:8787/api/health</code>.</p>
+<p><strong>Phương án B – Đưa lên Internet miễn phí</strong>
+1. Đăng phần mềm (thư mục, trừ <code>server/</code>, <code>tools/</code>) lên GitHub Pages hoặc Netlify.
+2. Tạo Cloudflare Worker, dán <code>server/worker.js</code>; khai báo Secret <code>ANTHROPIC_API_KEY</code>, biến <code>ALLOW_ORIGIN</code> = địa chỉ trang web.
+3. Điền <code>https://&lt;worker&gt;.workers.dev/api/chat</code> vào <code>aiEndpoint</code> trong <code>data/config.js</code>.
+4. Theo dõi chi phí API trên trang quản trị của nhà cung cấp; đặt hạn mức chi tiêu.</p>
+<p><strong>Phương án C – Mở trong Claude</strong>: khi phần mềm được mở dưới dạng trang (artifact) trong Claude, chế độ “Tự động” dùng AI của Claude theo tài khoản người xem, không cần khoá API.</p>
+<p><strong>Học liệu nội bộ cho máy chủ AI</strong> (tuỳ chọn): cài Tesseract OCR (gói <code>vie</code>) và <code>pip install pymupdf</code>, chạy
+<code>python tools/pdf_sang_txt.py SGK_Lich_su_va_Dia_li_8.pdf 93 176 server/hoc-lieu/SGK8_DiaLi.txt</code> rồi khởi động lại máy chủ. Văn bản SGK, SGV chỉ dùng nội bộ, không phát tán.</p>
+<h2>6. Nguồn học liệu, nguyên tắc và giới hạn</h2>
+<ul>
+<li>Kiến thức được <strong>biên soạn lại</strong> bằng lời văn phù hợp học sinh THCS dựa trên SGK Lịch sử và Địa lí 6–9 (KNTT, bản cập nhật có 34 tỉnh, thành phố và số liệu năm 2024), không chép nguyên văn. Tên bài, số trang lấy theo SGK; YCCĐ theo Kế hoạch giáo dục môn LS&amp;ĐL năm học 2026–2027 của tổ chuyên môn.</li>
+<li>Số liệu ghi rõ năm; nội dung ngoài SGK được đánh dấu “Mở rộng”.</li>
+<li>Số liệu trạm khí tượng (trừ bảng lượng mưa Hà Đông lấy từ SGK Địa lí 8) là số trung bình nhiều năm đã làm tròn, chỉ dùng <strong>luyện kĩ năng</strong>.</li>
+<li>Lược đồ là <strong>lược đồ minh hoạ</strong> (nền Natural Earth), không dùng để đo đạc; luôn thể hiện quần đảo Hoàng Sa (TP. Đà Nẵng) và Trường Sa (tỉnh Khánh Hoà) thuộc Việt Nam.</li>
+<li>Giáo viên nên <strong>rà soát nội dung</strong> trước khi dùng chính thức và bổ sung qua Góc giáo viên.</li>
+<li>Dữ liệu học sinh (tiến độ, ghi chú) chỉ lưu trên trình duyệt của thiết bị; xoá dữ liệu trình duyệt sẽ mất – có thể sao lưu trong Cài đặt.</li>
+</ul></body></html>
